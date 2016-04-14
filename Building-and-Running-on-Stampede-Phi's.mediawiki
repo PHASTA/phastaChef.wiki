@@ -112,13 +112,14 @@ and once it starts run the tests
 ctest
 </pre>
 
+<!---
 =Run=
 
 ==Setup the environment==
 
 see above
 
-<!---
+
 ==Create a run script==
 
 Create 'runPhi.sh' with the following contents
