@@ -77,7 +77,6 @@ exe=$3
 export MIC_MY_NSLOTS=$processes
 export MIC_PPN=$processes
 export myparam=${@:4}
-#export myparam=$4
 ibrun.symm -m "$exe $myparam"
 </pre>
 
