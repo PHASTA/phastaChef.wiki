@@ -51,6 +51,21 @@ set(CMAKE_FIND_ROOT_PATH
     ${impi}/mic/)
 </pre>
 
+==Create a run script==
+
+Place the following in <code>~/bin/micrun.sh</code>:
+</pre>
+#!/bin/bash -x
+processes=$2
+exe=$3
+export MIC_MY_NSLOTS=$processes
+export MIC_PPN=$processes
+export myparam=${@:4}
+#export myparam=$4
+ibrun.symm -m "$exe $myparam"
+</pre>
+
+
 ==Create a build directory==
 
 <pre>
@@ -75,6 +90,8 @@ cmake \
 -DENABLE_ZOLTAN=ON \
 -DIS_TESTING=True \
 -DMESHES=/path/to/core/testMeshes \
+\
+-DMPIRUN=/home1/02422/cwsmith/bin/micrun.sh \
 ..
 </pre>
 
@@ -82,6 +99,17 @@ cmake \
 
 <pre>
 make VERBOSE=1 -j4
+</pre>
+
+==Run Tests==
+
+Start an interactive session:
+<pre>
+idev -m 30
+</pre>
+and once it starts run the tests
+<pre>
+ctest
 </pre>
 
 =Run=
