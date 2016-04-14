@@ -6,6 +6,22 @@ __TOC__
 See the Stampede wiki page for system details
 https://portal.xsede.org/tacc-stampede
 
+=Download=
+<pre>
+git clone git@github.com:cwsmith/phastaChef.git
+cd phastaChef
+git clone git@github.com:PHASTA/phasta.git
+git clone git@github.com:SCOREC/core.git
+
+wget www.scorec.rpi.edu/~cwsmith/phastaChefTests.tar.gz .
+tar xzf phastaChefTests.tar.gz # use for CASES path below
+export CASES=$PWD/phastaChefTests
+
+wget https://www.scorec.rpi.edu/pumi/pumi_test_meshes.tar.gz
+tar xzf pumi_test_meshes.tar.gz # use for MESHES path below
+export MESHES=$PWD/meshes
+</pre>
+
 =Build=
 
 ==Setup the environment==
@@ -84,12 +100,12 @@ cmake \
 -DPHASTA_USE_SVLS=OFF \
 -DPHASTA_USE_PETSC=OFF \
 -DPHASTA_TESTING=ON \
--DCASES=/path/to/phastaChefTests/ \
+-DCASES=$CASES \
 \
 -DPCU_COMPRESS=ON \
 -DENABLE_ZOLTAN=ON \
 -DIS_TESTING=True \
--DMESHES=/path/to/core/testMeshes \
+-DMESHES=$MESHES \
 \
 -DMPIRUN=~/bin/micrun.sh \
 ..
