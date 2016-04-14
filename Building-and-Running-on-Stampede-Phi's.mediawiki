@@ -54,7 +54,7 @@ set(CMAKE_FIND_ROOT_PATH
 ==Create a run script==
 
 Place the following in <code>~/bin/micrun.sh</code>:
-</pre>
+<pre>
 #!/bin/bash -x
 processes=$2
 exe=$3
