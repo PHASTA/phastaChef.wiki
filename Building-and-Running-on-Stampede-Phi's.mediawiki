@@ -91,7 +91,7 @@ cmake \
 -DIS_TESTING=True \
 -DMESHES=/path/to/core/testMeshes \
 \
--DMPIRUN=/home1/02422/cwsmith/bin/micrun.sh \
+-DMPIRUN=~/bin/micrun.sh \
 ..
 </pre>
 
