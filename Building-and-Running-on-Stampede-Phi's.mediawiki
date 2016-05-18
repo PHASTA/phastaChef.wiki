@@ -86,7 +86,7 @@ export myparam=${@:4}
 ibrun.symm -m "$exe $myparam"
 </pre>
 
-==Create a ROMIO hints script
+==Create a ROMIO hints script==
 
 Place the following in <code>~/bin/build_romio_host.sh</code>
 
