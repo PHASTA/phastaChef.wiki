@@ -88,6 +88,8 @@ ibrun.symm -m "$exe $myparam"
 
 ==Create a ROMIO hints script
 
+Place the following in <code>~/bin/build_romio_host.sh</code>
+
 <pre>
 #!/bin/bash
 #Set the number of aggregators per node
