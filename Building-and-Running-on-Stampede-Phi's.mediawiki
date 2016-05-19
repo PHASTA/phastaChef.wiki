@@ -75,11 +75,11 @@ Place the following in <code>~/bin/micrun.sh</code>:
 processes=$2
 exe=$3
 
-#OPTIONAL - the following three lines are experimental
+#OPTIONAL - the next two lines are experimental
 $HOME/bin/build_romio_host.sh
 export ROMIO_HINTS="./romio_hints"
-unset I_MPI_FABRICS
 
+#REQUIRED
 export MIC_MY_NSLOTS=$processes
 export MIC_PPN=$processes
 export myparam=${@:4}
