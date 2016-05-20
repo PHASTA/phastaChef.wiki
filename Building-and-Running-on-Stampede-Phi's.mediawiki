@@ -107,7 +107,7 @@ done
 # (The full domain name must be added to match the hostname ROMIO
 #  receives from MPI_Get_processor_name )
 hosts=`echo $hosts | sed -e's/ /'."${domainname}"':1,/g'`
-hosts="${hosts}.${domainname}:${agg_per_node}"
+hosts="${hosts}-mic0.${domainname}:${agg_per_node}"
 #Create the hint using the full host name and number of 
 # aggregators per node.
 romio_hints="cb_config_list $hosts"
