@@ -233,3 +233,15 @@ cmake \
 -DMPIRUN=~/bin/micrun.sh \
 ..
 </pre>
+
+==Example Run Script==
+Below is a run script using MPI-IO ROMIO hints to run compressible phasta on a two process case.
+
+<pre>
+d=/work/02422/cwsmith/phastaShared/phastaChef/buildPhiTau/
+export PHASTA_CONFIG=$d
+export TAU_METRICS=LINUXTIMERS
+export TAU_PROFILE_FORMAT="merged"
+echo 0 > 2-procs_case/numstart.dat
+/home1/02422/cwsmith/bin/micrun.sh 2 $d/phasta/bin/phastaC.exe
+</pre>
