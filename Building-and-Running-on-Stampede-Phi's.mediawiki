@@ -90,6 +90,7 @@ ibrun.symm -m "$exe $myparam"
 
 Place the following in <code>~/bin/build_romio_host.sh</code>
 
+
 <pre>
 #!/bin/bash
 #Set the number of aggregators per node
@@ -100,15 +101,13 @@ declare -a hostlist=(`scontrol show hostname $SLURM_NODELIST `)
 domainname=`hostname -d`
 #Put all the hosts in a bash array
 hosts=""
-for host in "${hostlist[@]}"; do
-   hosts="$hosts $host"
-done
 #Add the domain name ang the number of aggregators per node 
 # (The full domain name must be added to match the hostname ROMIO
 #  receives from MPI_Get_processor_name )
-hosts=`echo $hosts | sed -e's/ /'-mic0."${domainname}"':"${agg_per_node}",/g'`
-#Create the hint using the full host name and number of 
-# aggregators per node.
+for host in "${hostlist[@]}"; do
+   hosts="$hosts ${host}-mic0.${domainname}:${agg_per_node}"
+done
+echo $hosts
 romio_hints="cb_config_list $hosts"
 #Create the hint file 
 echo $romio_hints > ./romio_hints
