@@ -164,10 +164,10 @@ and once it starts run the tests
 ctest
 </pre>
 
-==TAU==
+=TAU=
 With a few changes the above process supports building and running with TAU.
 
-===CMake Toolchain===
+==CMake Toolchain==
 
 <pre>
 set(CMAKE_SYSTEM_NAME Linux)
@@ -212,7 +212,7 @@ LINK_DIRECTORIES(/opt/intel/mic/coi/device-linux-release/lib)
 LINK_DIRECTORIES(/opt/intel/mic/myo/lib:/opt/apps/intel/15/composer_xe_2015.2.164/compiler/lib/mic)
 </pre>
 
-===CMake Command===
+==CMake Command==
 
 <pre>
 cmake \
