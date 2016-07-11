@@ -174,26 +174,21 @@ set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_C_COMPILER /opt/apps/intel15/impi_5_0/tau/2.24.1/x86_64/bin/tau_cc.sh)
 set(CMAKE_CXX_COMPILER /opt/apps/intel15/impi_5_0/tau/2.24.1/x86_64/bin/tau_cxx.sh)
 set(CMAKE_Fortran_COMPILER /opt/apps/intel15/impi_5_0/tau/2.24.1/x86_64/bin/tau_f90.sh)
-
-#set(CMAKE_C_COMPILER /work/00410/huang/impi/compilers_and_libraries_2016.2.181/linux/mpi/intel64/bin/mpiicc)
-#set(CMAKE_CXX_COMPILER /work/00410/huang/impi/compilers_and_libraries_2016.2.181/linux/mpi/intel64/bin/mpiicpc)
-#set(CMAKE_Fortran_COMPILER ifort)
 set(CMAKE_AR /usr/bin/ar CACHE STRING "" FORCE)
 
-set(intel "/work/00410/huang/intel16/compilers_and_libraries_2016.0.109/linux")
-set(impi "/work/00410/huang/impi/compilers_and_libraries_2016.2.181/linux/mpi")
+set(intel "/opt/apps/intel/15/composer_xe_2015.2.164")
+set(impi "/opt/apps/intel15/impi/5.0.2.044")
 set(compilermic "${intel}/compiler/lib/mic")
 set(cxxflags "-mmic -Wl,-rpath-link=${compilermic} -Wl,--as-needed ")
-#set(opt "-opt-assume-safe-padding -opt-streaming-stores always -opt-streaming-cache-evict=0")
 set(opt "-opt-assume-safe-padding -opt-streaming-stores -opt-streaming-cache-evict=0")
 
-set(CMAKE_C_FLAGS "-mmic -std=c99" CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS "${cxxflags}" CACHE STRING "" FORCE)
-set(CMAKE_Fortran_FLAGS -mmic CACHE STRING "" FORCE)
+set(CMAKE_C_FLAGS "-optCompInst -mmic -std=c99" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS "-optCompInst ${cxxflags}" CACHE STRING "" FORCE)
+set(CMAKE_Fortran_FLAGS "-optCompInst -mmic" CACHE STRING "" FORCE)
 
-set(CMAKE_C_FLAGS_RELEASE "-mmic ${opt} " CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS_RELEASE "-mmic ${opt} " CACHE STRING "" FORCE)
-set(CMAKE_Fortran_FLAGS_RELEASE "-mmic ${opt} -align array64byte " CACHE STRING "" FORCE)
+set(CMAKE_C_FLAGS_RELEASE "-optCompInst -mmic ${opt} " CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_RELEASE "-optCompInst -mmic ${opt} " CACHE STRING "" FORCE)
+set(CMAKE_Fortran_FLAGS_RELEASE "-optCompInst -mmic ${opt} -align array64byte " CACHE STRING "" FORCE)
 
 set(CMAKE_FIND_ROOT_PATH 
     /usr/linux-k1om-4.7/linux-k1om/usr/lib64/
