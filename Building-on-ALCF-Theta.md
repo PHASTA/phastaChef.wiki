@@ -40,6 +40,7 @@ cmake $src \
   -DCMAKE_Fortran_COMPILER=ftn \
   -DCMAKE_C_FLAGS="$opt" \
   -DCMAKE_CXX_FLAGS="$opt" \
+  -DCMAKE_Fortran_FLAGS="$opt" \
   -DCMAKE_EXE_LINKER_FLAGS="$opt" \
   -DCMAKE_INSTALL_PREFIX=$PWD/install/ \
   \
