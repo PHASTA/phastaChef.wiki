@@ -94,7 +94,7 @@ Make the script executable
 chmod +x $HOME/config-phastachef-jessie.sh
 ```
 
-Run the script
+Run the environment and config script
 
 ```
 source $HOME/env.phastachef-jessie.sh
