@@ -3,7 +3,9 @@
 ## Core
 
 Install core and its dependencies following the instructions here:
+
 https://github.com/SCOREC/core/wiki/Building-on-NERSC-Cori
+
 Be sure to pass `-DPUMI_FORTRAN_INTERFACE=ON` and `-DCMAKE_Fortran_COMPILER=ftn` when running cmake for core.
 
 ## Setup
