@@ -70,14 +70,9 @@ cmake .. \
 -DCMAKE_Fortran_FLAGS="$opt" \
 -DCMAKE_INSTALL_PREFIX=$PWD/install/ \
 \
--DSIM_ARCHOS="bgq_xl" \
--DSIM_MPI="bgmpi" \
--DPCU_COMPRESS=ON \
--DENABLE_THREADS=OFF \
--DENABLE_ZOLTAN=ON \
--DIS_TESTING=False \
--DMESHES=$d/testMeshes \
+-DSCOREC_PREFIX=/path/to/core/install \
 \
+-DPHASTA_SRC_DIR=/path/to/phasta/source \
 -DPHASTA_INCOMPRESSIBLE=ON \
 -DPHASTA_COMPRESSIBLE=ON \
 -DPHASTA_USE_LESLIB=ON \
