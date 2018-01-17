@@ -57,7 +57,7 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 ```
 #!/bin/bash -ex
-opt='-g -O3 -qstrict -qminimaltoc '
+opt='-g -O2 -qstrict -qminimaltoc '
 d=/gpfs/mira-home/cwsmith/projects/streamInMem
 les=/path/to/libles.a
 
