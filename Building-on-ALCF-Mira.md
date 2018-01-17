@@ -58,8 +58,8 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 ```
 #!/bin/bash -ex
+
 opt='-g -O2 -qstrict -qminimaltoc '
-d=/gpfs/mira-home/cwsmith/projects/streamInMem
 les=/path/to/libles.a
 
 toolchain=/path/to/BGQ-XLMPI-toolchain.may2016
@@ -77,11 +77,15 @@ cmake .. \
 -DPHASTA_INCOMPRESSIBLE=ON \
 -DPHASTA_COMPRESSIBLE=ON \
 -DPHASTA_USE_LESLIB=ON \
+-DPHASTA_USE_SVLS=OFF \
+-DPHASTA_USE_PETSC=OFF \
 -DLESLIB=$les \
--DPHASTA_TESTING=OFF \
--DCASES=$d/phastaChefTests/ \
 $d/phastaChef/
 ```
 
 
 ## Build
+
+```
+make
+```
