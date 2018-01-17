@@ -52,4 +52,40 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 ## Configure
 
+
+`doConfigureXlOptGstrict` cmake configure script
+
+```
+#!/bin/bash -ex
+opt='-g -O3 -qstrict -qminimaltoc '
+d=/gpfs/mira-home/cwsmith/projects/streamInMem
+les=/path/to/libles.a
+
+toolchain=/path/to/BGQ-XLMPI-toolchain.may2016
+
+cmake .. \
+-DCMAKE_TOOLCHAIN_FILE=$toolchain \
+-DCMAKE_C_FLAGS="$opt" \
+-DCMAKE_CXX_FLAGS="$opt" \
+-DCMAKE_Fortran_FLAGS="$opt" \
+-DCMAKE_INSTALL_PREFIX=$PWD/install/ \
+\
+-DSIM_ARCHOS="bgq_xl" \
+-DSIM_MPI="bgmpi" \
+-DPCU_COMPRESS=ON \
+-DENABLE_THREADS=OFF \
+-DENABLE_ZOLTAN=ON \
+-DIS_TESTING=False \
+-DMESHES=$d/testMeshes \
+\
+-DPHASTA_INCOMPRESSIBLE=ON \
+-DPHASTA_COMPRESSIBLE=ON \
+-DPHASTA_USE_LESLIB=ON \
+-DLESLIB=$les \
+-DPHASTA_TESTING=OFF \
+-DCASES=$d/phastaChefTests/ \
+$d/phastaChef/
+```
+
+
 ## Build
